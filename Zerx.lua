@@ -99,7 +99,7 @@ BugSection:CreateButton({
         else
             LucidUI:Notify({
                 Title = "ZERX",
-                Message = "Vent not found.",
+                Message = "Staff module not found.",
                 Duration = 3
             })
         end
