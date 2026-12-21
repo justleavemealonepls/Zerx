@@ -16,7 +16,7 @@ local Window = LucidUI:CreateWindow({
 
 Window:BuildSettingsPanel()
 
--- LILLA TAB
+-- LILLA
 local Tab = Window:CreateTab({
     Name = "Lilla",
     Icon = "crown"
@@ -36,30 +36,24 @@ Section:CreateToggle({
 
 Section:CreateDropdown({
     Name = "Title",
-    Options = {
-        "Nothing", "Owner", "Content Creator",
-        "Beta", "VIP", "Dev"
-    },
+    Options = {"Nothing", "Owner", "Content Creator", "Beta", "VIP", "Dev"},
     Default = "Nothing",
     Callback = function(value)
         local titles = {
             ["Nothing"] = 0,
-            ["Owner"] = 1,
+            Owner = 1,
             ["Content Creator"] = 2,
-            ["Beta"] = 3,
-            ["VIP"] = 4,
-            ["Dev"] = 5
+            Beta = 3,
+            VIP = 4,
+            Dev = 5
         }
-
         lp:SetAttribute("Title", titles[value])
     end
 })
 
 Section:CreateDropdown({
     Name = "Monster",
-    Options = {
-        "Ape", "Grinner", "Robot", "Pickaxe"
-    },
+    Options = {"Ape", "Grinner", "Robot", "Pickaxe"},
     Default = "Ape",
     Callback = function(value)
         local monsters = {
@@ -68,12 +62,37 @@ Section:CreateDropdown({
             Robot = "Robot",
             Pickaxe = "Pickaxe"
         }
-
         lp:SetAttribute("MonsterNow", monsters[value])
     end
 })
 
--- BUG SCARY TAB
+Section:CreateButton({
+    Name = "mod vent",
+    Callback = function()
+        local gilla = workspace:FindFirstChild("Gilla")
+        local level = gilla and gilla:FindFirstChild("Level")
+        local collision = level and level:FindFirstChild("Collision")
+        local leaf = collision and collision:FindFirstChild("Leaf")
+
+        if leaf and leaf:IsA("BasePart") then
+            leaf.CanCollide = false
+
+            LucidUI:Notify({
+                Title = "ZERX",
+                Message = "tiki tiki mama look I spoofed a module",
+                Duration = 4
+            })
+        else
+            LucidUI:Notify({
+                Title = "ZERX",
+                Message = "Leaf part not found.",
+                Duration = 3
+            })
+        end
+    end
+})
+
+-- BUG SCARY
 local BugTab = Window:CreateTab({
     Name = "BUG scary",
     Icon = "bug"
@@ -96,17 +115,11 @@ BugSection:CreateButton({
                 Message = "Spoofed staff module 🤑",
                 Duration = 4
             })
-        else
-            LucidUI:Notify({
-                Title = "ZERX",
-                Message = "Staff module not found.",
-                Duration = 3
-            })
         end
     end
 })
 
--- DISCORD TAB
+-- DISCORD
 local DiscordTab = Window:CreateTab({
     Name = "Discord",
     Icon = "users"
@@ -120,7 +133,6 @@ DiscordSection:CreateButton({
     Name = "Copy Discord invite",
     Callback = function()
         local invite = "https://discord.gg/8ddstBpycT"
-
         local copied = pcall(function()
             setclipboard(invite)
         end)
