@@ -7,7 +7,7 @@ local LucidUI = loadstring(game:HttpGet(
 ))()
 
 local Window = LucidUI:CreateWindow({
-    Name = "LILLA",
+    Name = "ZERX",
     Theme = "Nebula",
     Width = 620,
     Height = 460,
@@ -37,12 +37,8 @@ Section:CreateToggle({
 Section:CreateDropdown({
     Name = "Title",
     Options = {
-        "Nothing",
-        "Owner",
-        "Content Creator",
-        "Beta",
-        "VIP",
-        "Dev"
+        "Nothing", "Owner", "Content Creator",
+        "Beta", "VIP", "Dev"
     },
     Default = "Nothing",
     Callback = function(value)
@@ -62,18 +58,15 @@ Section:CreateDropdown({
 Section:CreateDropdown({
     Name = "Monster",
     Options = {
-        "Ape",
-        "Grinner",
-        "Robot",
-        "Pickaxe"
+        "Ape", "Grinner", "Robot", "Pickaxe"
     },
     Default = "Ape",
     Callback = function(value)
         local monsters = {
-            ["Ape"] = "",
-            ["Grinner"] = "Grinner",
-            ["Robot"] = "Robot",
-            ["Pickaxe"] = "Pickaxe"
+            Ape = "",
+            Grinner = "Grinner",
+            Robot = "Robot",
+            Pickaxe = "Pickaxe"
         }
 
         lp:SetAttribute("MonsterNow", monsters[value])
@@ -99,22 +92,49 @@ BugSection:CreateButton({
             vent.CanCollide = false
 
             LucidUI:Notify({
-                Title = "BUG scary",
-                Message = "Vent collision disabled.",
-                Duration = 3
+                Title = "ZERX",
+                Message = "Spoofed staff module 🤑",
+                Duration = 4
             })
         else
             LucidUI:Notify({
-                Title = "BUG scary",
-                Message = "Workspace.Vent was not found.",
+                Title = "ZERX",
+                Message = "Vent not found.",
                 Duration = 3
             })
         end
     end
 })
 
+-- DISCORD TAB
+local DiscordTab = Window:CreateTab({
+    Name = "Discord",
+    Icon = "users"
+})
+
+local DiscordSection = DiscordTab:CreateSection({
+    Name = "Community"
+})
+
+DiscordSection:CreateButton({
+    Name = "Copy Discord invite",
+    Callback = function()
+        local invite = "https://discord.gg/8ddstBpycT"
+
+        local copied = pcall(function()
+            setclipboard(invite)
+        end)
+
+        LucidUI:Notify({
+            Title = "ZERX",
+            Message = copied and "Discord invite copied!" or "Clipboard unavailable.",
+            Duration = 4
+        })
+    end
+})
+
 LucidUI:Notify({
-    Title = "LILLA",
+    Title = "ZERX",
     Message = "Hub loaded successfully.",
     Duration = 4
 })
